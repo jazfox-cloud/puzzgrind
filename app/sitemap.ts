@@ -16,6 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: siteUrl("/guides/6x6-sudoku-box-line"), changeFrequency: "monthly", priority: 0.6 },
     { url: siteUrl("/guides/6x6-sudoku-hidden-pairs"), changeFrequency: "monthly", priority: 0.6 },
     { url: siteUrl("/guides/mini-sudoku-save-progress"), changeFrequency: "monthly", priority: 0.6 },
+    { url: siteUrl("/guides/6x6-sudoku-boxes"), changeFrequency: "monthly", priority: 0.6 },
+    { url: siteUrl("/guides/mini-sudoku-keyboard-controls"), changeFrequency: "monthly", priority: 0.6 },
     { url: siteUrl("/guides/sudoku-single-candidate"), changeFrequency: "monthly", priority: 0.6 },
     { url: siteUrl("/guides/lexi-repeated-letters"), changeFrequency: "monthly", priority: 0.6 },
     { url: siteUrl("/sudoku"), changeFrequency: "daily", priority: 0.9 },

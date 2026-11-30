@@ -18,6 +18,8 @@ const categories = [
     { href: "/guides/6x6-sudoku-box-line", title: "Use Box-Line Elimination in 6×6 Sudoku", description: "Use the connection between a box and a column to find a move." },
     { href: "/guides/6x6-sudoku-hidden-pairs", title: "Find a Hidden Pair in 6×6 Sudoku", description: "Find two numbers confined to two cells and remove extra notes." },
     { href: "/guides/mini-sudoku-save-progress", title: "How Mini Sudoku Saves Your Progress", description: "Understand local saving, reset and what to check when a board is missing." },
+    { href: "/guides/6x6-sudoku-boxes", title: "How 2×3 Boxes Work in 6×6 Sudoku", description: "See how box boundaries help you find a number in a worked puzzle." },
+    { href: "/guides/mini-sudoku-keyboard-controls", title: "Play Mini Sudoku With a Keyboard", description: "Move around the grid, enter numbers and use notes with a keyboard." },
   ] },
   { name: "Daily Sudoku", kind: "Logic", gameHref: "/sudoku", articles: [
     { href: "/guides/sudoku-single-candidate", title: "How to Find a Single Candidate in 9×9 Sudoku", description: "Use a worked example to find a number without guessing." },
