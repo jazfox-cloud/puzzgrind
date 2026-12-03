@@ -19,7 +19,9 @@ describe("Lexi sharing and streaks", () => {
       puzzleDate: "2026-07-22",
       status: "won",
     });
+    expect(text).toContain("PuzzGrind / Lexi Daily\nPuzzle date: 2026-07-22 (UTC)");
     expect(text).toContain("Solved: 2 of 6 · Hint: 1 · Time: 02:17");
+    expect(text).toMatch(/\nPlay the puzzle for the day you open this link \(UTC\):\nhttps:\/\/puzzgrind\.com\/games\/lexi-daily$/u);
     expect(text).toContain("🟦");
     expect(text).not.toContain("level");
     expect(text).not.toContain("crane");

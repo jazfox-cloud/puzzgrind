@@ -67,6 +67,34 @@ describe("Lexi API response and authorization boundaries", () => {
     await expect(response.json()).resolves.toEqual({ error: "puzzle_unavailable" });
   });
 
+  it("the daily endpoint selects the recipient's UTC date on either side of midnight", async () => {
+    vi.useFakeTimers();
+    try {
+      const db = new FakeD1Database();
+      db.queueFirst({ ...puzzleRow(), id: "lexi-july-22", puzzle_date: "2099-07-22" });
+      db.queueFirst({ ...scheduledPuzzleRow(), id: "lexi-july-23", puzzle_date: "2099-07-23" });
+      context.env = { APP_ENV: "test", DB: db, RATE_LIMIT_LEXI_READ: allow } as CloudflareEnv;
+      const url = "https://puzzgrind.test/api/lexi/today";
+
+      vi.setSystemTime(new Date("2099-07-22T23:59:59.000Z"));
+      const sameDay = await getToday(new Request(url));
+      expect(sameDay.status).toBe(200);
+      await expect(sameDay.json()).resolves.toMatchObject({
+        puzzleId: "lexi-july-22", puzzleDate: "2099-07-22", expiresAt: "2099-07-23T00:00:00.000Z",
+      });
+
+      vi.setSystemTime(new Date("2099-07-23T00:00:01.000Z"));
+      const nextDay = await getToday(new Request(url));
+      expect(nextDay.status).toBe(200);
+      await expect(nextDay.json()).resolves.toMatchObject({
+        puzzleId: "lexi-july-23", puzzleDate: "2099-07-23", expiresAt: "2099-07-24T00:00:00.000Z",
+      });
+      expect(db.statements.map(({ bindings }) => bindings)).toEqual([["2099-07-22"], ["2099-07-23"]]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("fails closed in production before reading a puzzle when limiter is absent", async () => {
     const db = new FakeD1Database();
     context.env = { APP_ENV: "production", DB: db, SESSION_SIGNING_SECRET: "test" } as CloudflareEnv;
