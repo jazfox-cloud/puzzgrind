@@ -73,7 +73,8 @@ describe("Lexi API response and authorization boundaries", () => {
       const db = new FakeD1Database();
       db.queueFirst({ ...puzzleRow(), id: "lexi-july-22", puzzle_date: "2099-07-22" });
       db.queueFirst({ ...scheduledPuzzleRow(), id: "lexi-july-23", puzzle_date: "2099-07-23" });
-      context.env = { APP_ENV: "test", DB: db, RATE_LIMIT_LEXI_READ: allow } as CloudflareEnv;
+      context.env = { APP_ENV: "test", DB: db, RATE_LIMIT_LEXI_READ: allow,
+        SESSION_SIGNING_SECRET: "test-secret" } as CloudflareEnv;
       const url = "https://puzzgrind.test/api/lexi/today";
 
       vi.setSystemTime(new Date("2099-07-22T23:59:59.000Z"));
