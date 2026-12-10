@@ -11,7 +11,7 @@ export function generateMetadata() {
 const categories = [
   { name: "Mini Sudoku", kind: "Logic", gameHref: "/games/mini-sudoku", articles: [
     { href: "/guides/6x6-sudoku-single-candidate", title: "How to Find a Single Candidate in 6×6 Sudoku", description: "Find a move in a real grid and learn what to do when Hint is unavailable." },
-    { href: "/guides/6x6-sudoku-conflicts", title: "Why Is My 6×6 Sudoku Answer Marked as a Conflict?", description: "Learn to spot row, column and box conflicts and recover from mistakes." },
+    { href: "/guides/6x6-sudoku-conflicts", title: "Why Is My 6×6 Sudoku Answer Marked as a Conflict?", description: "Spot conflicts and investigate a wrong entry that is not highlighted." },
     { href: "/guides/6x6-sudoku-notes", title: "How to Use Notes in 6×6 Sudoku", description: "Track candidates and remove outdated notes with a worked example." },
     { href: "/guides/6x6-sudoku-hidden-single", title: "Find a Hidden Single in 6×6 Sudoku", description: "Find the only position for a number within a box." },
     { href: "/guides/6x6-sudoku-naked-pairs", title: "How to Find a Naked Pair in 6×6 Sudoku", description: "Use a pair of candidates to eliminate possibilities in a column." },
